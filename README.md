@@ -22,6 +22,11 @@ Firefox sidebar extension for YouTube:
 
 ## Architecture
 
+- Build inputs: `src/`, `public/`, `sidebar.html`, `options.html`,
+  `scripts/build-extension.mjs`, `vite.config.ts`, `package.json`, and
+  `bun.lock`. The generated `dist/` directory is not part of the source
+  archive.
+
 - `src/lib/youtubeSubtitles.ts` — TypeScript port of the subtitle extractor
   (TVHTML5 → WEB Innertube clients, `signatureTimestamp`, cookie auth, json3 →
   cues/SRT).
@@ -46,9 +51,34 @@ Firefox sidebar extension for YouTube:
 
 ## Build and load in Firefox
 
+### Build environment
+
+Tested on Arch Linux (`x86_64`, kernel 6.18) with:
+
+- Node.js `v22.20.0`
+- npm `10.9.3` (or Bun `1.3.14`)
+
+Install Node.js and npm (or Bun) from your OS package manager or
+<https://nodejs.org/> / <https://bun.sh/>.
+
+The build uses the versions pinned in `bun.lock` / `package.json`: TypeScript
+5.9, Vite 7.2, esbuild 0.27, React 19, and `@ax-llm/ax` 25.6.
+
+### Reproducing the extension build
+
+From the source archive root:
+
 ```bash
-npm install          # or: bun install
-npm run build        # typecheck + Vite pages + esbuild background/content
+bun install --frozen-lockfile   # or: npm install
+npm run build                   # tsc --noEmit + Vite pages + esbuild scripts
+```
+
+`npm run build` runs `scripts/build-extension.mjs` (esbuild) and Vite, and
+writes the unpacked extension to `dist/` with `manifest.json` at its root.
+Create the XPI/ZIP from the contents of `dist/`:
+
+```bash
+npm run package
 ```
 
 Load the unpacked extension:
