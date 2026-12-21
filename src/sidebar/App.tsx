@@ -353,9 +353,18 @@ export function App() {
   return (
     <main className="app" data-testid="app">
       <header className="header">
-        <div>
-          <h1>tldw</h1>
-          <p className="subtitle">YouTube subtitles, summary, chapters &amp; Q&amp;A</p>
+        <div className="brand">
+          <img
+            className="logo"
+            src="./icons/icon-48.png"
+            alt="tldw logo"
+            width={30}
+            height={30}
+          />
+          <div>
+            <h1>tldw</h1>
+            <p className="subtitle">YouTube subtitles, summary, chapters &amp; Q&amp;A</p>
+          </div>
         </div>
         <button
           type="button"

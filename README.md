@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="public/icons/icon-96.png" alt="tldw logo" width="96" height="96">
+</p>
+
 # tldw
 
 Firefox sidebar extension for YouTube:

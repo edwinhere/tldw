@@ -53,6 +53,23 @@ h1 {
   font-size: 24px;
 }
 
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 6px;
+}
+
+.brand h1 {
+  margin: 0;
+}
+
+.logo {
+  width: 36px;
+  height: 36px;
+  flex: 0 0 auto;
+}
+
 h2 {
   margin: 0 0 8px;
   font-size: 16px;

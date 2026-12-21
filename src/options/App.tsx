@@ -111,7 +111,16 @@ export function OptionsApp() {
 
   return (
     <main className="options" data-testid="options-app">
-      <h1>tldw settings</h1>
+      <div className="brand">
+        <img
+          className="logo"
+          src="./icons/icon-48.png"
+          alt="tldw logo"
+          width={36}
+          height={36}
+        />
+        <h1>tldw settings</h1>
+      </div>
       <p className="muted">
         Keys are stored only in this Firefox profile (<code>storage.local</code>) and are never sent
         anywhere except the selected provider.
