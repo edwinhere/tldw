@@ -1,0 +1,8 @@
+node_modules/
+dist/
+web-ext-artifacts/
+.env.local
+.env
+*.log
+test-results/
+playwright-report/
